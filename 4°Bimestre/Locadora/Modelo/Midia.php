@@ -21,29 +21,11 @@ abstract class Midia {
 
     }
 
-    public function emprestar() {
-        if($this->disponivel == true) {
-            $this->disponivel = false;
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    public function devolver() {
-        if($this->disponivel == false) {
-            $this->disponivel = true;
-            return true;
-        } else {
-            return false;
-        }
-    }
-
     public function getDisponiblidade(){
-        if($this->disponivel == true) {
-            return "Está disponível";
+        if($this->disponivel) {
+            return true;
         } else {
-            return "Não está disponível";
+            return false;
         }
     }
 
