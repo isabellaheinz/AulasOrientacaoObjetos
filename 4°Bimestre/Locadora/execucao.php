@@ -21,6 +21,7 @@ do{
     echo "6- Listar Itens\n";
     echo "7- Emprestar Item\n";
     echo "8- Devolver Item\n";
+    echo "0- Sair\n";
     $opcao = readline("");
 
     switch ($opcao) {
@@ -52,6 +53,7 @@ do{
             $jogo->setAutor(readline("Informe o autor: "));
             $jogo->setAnoLancamento(readline("Informe o ano de lançamento: "));
             $jogo->setGenero(readline("Informe o genêro: "));
+            $jogo->setPlataforma(readline("Informe a plataforma de funcionamento do jogo: "));
             $midiaDao->inserir($jogo);
             echo "Jogo inserido com sucesso!\n";
             break;
@@ -94,7 +96,38 @@ do{
             }
             break;
 
-        default:
+        case 7:
+            $id = readline("Informe o id da mídia que você deseja emprestar: ");
+            $midiaRetornada = $midiaDao->buscarId($id); 
+
+            echo "\n";
+            if($midiaRetornada->getDisponibilidade()){
+                $midiaDao->emprestarDevolver($id, true);
+                echo "Emprestado com sucesso.\n";
+            } else {
+                echo "Este item já está emprestado. \n";
+            }
+            break;
+
+        case 8:
+            $id = readline("Informe o id da mídia que você deseja devolver: ");
+            $midiaRetornada = $midiaDao->buscarId($id); 
+
+            echo "\n";
+            if(! $midiaRetornada->getDisponibilidade()){
+                $midiaDao->emprestarDevolver($id, false);
+                echo "Devolvido com sucesso.\n";
+            } else {
+                echo "Este item não pode ser devolvido, já que não foi emprestado. \n";
+            }
+            break;
+
+        case 0:
+            echo "Saindo...\n";
+            break;
+
+        default:    
+            echo "Opção indisponivel. Tente novamente.\n";
             break;
     }
 
