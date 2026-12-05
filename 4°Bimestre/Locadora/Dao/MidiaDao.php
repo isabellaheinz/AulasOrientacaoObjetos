@@ -136,8 +136,16 @@ class MidiaDao {
         $stm->execute();
     }
 
-    public function emprestar($idMidia) {
+    public function emprestarDevolver($idMidia, $valor) {
 
-        $sql = "UPDATE disponivel FROM midias WHERE id = $idMidia";
+        if($valor){
+            $sql = "UPDATE midias SET disponivel = 0 WHERE id = $idMidia";
+        } else {
+           $sql = "UPDATE midias SET disponivel = 1 WHERE id = $idMidia"; 
+        }
+
+        $conexao = Conexao::getConexao();
+        $stm = $conexao->prepare($sql);
+        $stm->execute(); 
     }
 }
